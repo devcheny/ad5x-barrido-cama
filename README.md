@@ -189,6 +189,8 @@ END_PRINT
 
 `X0`, `X1` e `Y1` son los bordes de la primera capa completa, con soportes, brim y skirt. Los soportes en árbol suelen salirse de la silueta de la pieza; sin estos datos la espátula podría bajar encima de ellos (lo detecta la báscula y pausa la cola).
 
+**Perfiles de filamento PET reciclado** (`orca/filamento/`): *rPET reciclado @AD5X* para rPET comercial (240 °C) y *PET de botella @AD5X* para filamento hecho de botellas por pultrusión (260 °C, flujo 1,3, hay que calibrarlo). Se importan igual que los de impresora.
+
 **G-code antes del cambio de capa** (opcional, para barrer antes las piezas pequeñas): añade al final
 
 ```
@@ -268,7 +270,7 @@ En `AJUSTE_BARRIDO` van en minúsculas (`NOMBRE=temp_cama`). También se pueden 
 | `REHOME_MIN` | 150 | Subida de la báscula a partir de la cual una pasada se considera con esfuerzo y hace home. Por debajo es ruido (unos ±60). |
 | `TRAMO_Z` | 3 | mm por tramo al subir la cama hasta la espátula. Entre tramos lee la báscula: si sube más de `UMBRAL`, aparta la cama, deja la espátula y pausa la cola. |
 
-Materiales: `a_mano` (`TPU`) lista los que no se barren y `lentos` (`PETG,PCTG`) los que se empujan a `vel_lento`. Separados por comas, sin espacios.
+Materiales: `a_mano` (`TPU`) lista los que no se barren y `lentos` (`PETG,PCTG,PET`) los que se empujan a `vel_lento`. Separados por comas, sin espacios.
 
 Otros: `servo` (vacío = soporte fijo), `sensor` (sensor Hall), `espera_servo`, `espera_bascula`, `recorrido`, `retirada`, `z_min`, `vel_lenta`, `acel`. La lista completa sale con `AJUSTE_BARRIDO`.
 
