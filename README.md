@@ -65,6 +65,11 @@ Las piezas demasiado altas, las de materiales que se pegan demasiado o las que n
 | `puerta_soporte` | Cuna abatible donde se aparca la espátula, con la bisagra, el hueco para el brazo simple del servo y rebajes de entrada en la pared del lado de la cola. |
 | `base_servo` | Base fija al pilar: brida con tres ranuras cortas (una por tornillo del pilar, con ajuste en altura), tope de la posición recta con imán, brazo superior para la bisagra y repisa del servo. |
 
+| | | | |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/tapav5.jpeg" width="200"> | <img src="docs/espatula%20en%20tapa%20de%20cabezal.jpeg" width="200"> | <img src="docs/puerta%20soporte.jpeg" width="200"> | <img src="docs/espatula%20aparcada.jpeg" width="200"> |
+| `tapa_v5` montada, con la cola de milano y el imán | Espátula encajada en la tapa del cabezal | `puerta_soporte` vacía, con los imanes de la cuna | Espátula aparcada en el soporte |
+
 En cada carpeta:
 
 - `stl/` para imprimir.
