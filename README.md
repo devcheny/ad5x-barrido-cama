@@ -29,6 +29,7 @@ Las piezas demasiado altas, las de materiales que se pegan demasiado o las que n
 | **Detección de piezas pegadas** | Empuja en tramos de 5 mm y lee la **báscula de la cama** (`weightValue`). Si sube más de +300 y sigue alta 4 s después, lo trata como atasco. Levanta la espátula y espera 5 min antes de reintentar, hasta 3 veces. Si la pieza no se suelta, deja la espátula y pausa la cola. Un pico breve al despegar no cuenta como atasco. |
 | **Home tras cada pasada** | `G28.1 X/Y`, que recupera los pasos perdidos al empujar. |
 | **Respeta la palanca de la papelera** | Por detrás de Y 220 solo se mueve en línea recta en Y, nunca en X. |
+| **Entra y sale por el mismo camino** | Se coloca en X en Y 220, va recto hasta el fondo (Y 225) y solo entonces sube la cama, así la espátula baja detrás de todo, también de soportes y restos. Si se atasca, retrocede primero hasta el fondo y después baja la cama. |
 | **Soporte abatible** | El soporte solo se pone recto para coger o dejar la espátula. El resto del tiempo está plegado hacia fuera, así que se aprovecha toda la anchura de la cama. |
 | **Cama más fría al terminar** | Con los `M73` de Orca, cuando pasa del 50 % y faltan ≤ 10 min, baja la cama un 25 %. Así se enfría antes y la pieza se suelta mejor. |
 | **Compatible con ZMOD** | Desvía los recorridos de ZMOD por el borde delantero a Y 4, para que no enganchen la espátula aparcada. |
@@ -177,9 +178,11 @@ Cómo funciona la cola de Moonraker:
 **G-code final de la impresora:**
 
 ```
-GUARDAR_ALTURA H=[max_layer_z] MAT={filament_type[initial_tool]}
+GUARDAR_ALTURA H=[max_layer_z] MAT={filament_type[initial_tool]} X0={first_layer_print_min[0]} X1={first_layer_print_max[0]} Y1={first_layer_print_max[1]}
 END_PRINT
 ```
+
+`X0`, `X1` e `Y1` son los bordes de la primera capa completa, con soportes, brim y skirt. Los soportes en árbol suelen salirse de la silueta de la pieza; sin estos datos la espátula podría bajar encima de ellos (lo detecta la báscula y pausa la cola).
 
 **G-code antes del cambio de capa** (opcional, para barrer antes las piezas pequeñas): añade al final
 
