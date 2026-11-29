@@ -24,7 +24,7 @@ Las piezas demasiado altas, las de materiales que se pegan demasiado o las que n
 | | |
 |---|---|
 | **Solo barre cuando es seguro** | Piezas de hasta 80 mm de alto a ras de cama (`ALTURA_MAX`, lo que cabe bajo el puente delantero). De 80 a 150 mm (`ALTURA_TOPE`) hace una primera ronda con la cama más baja, para que la pieza pase bajo el puente, y otra a ras de cama para la línea de purga. Siempre dentro del alcance de la espátula. |
-| **Sabe dónde están las piezas** | El G-code final guarda la altura, el material y la zona que ocupan las piezas (`EXCLUDE_OBJECT`) antes de que ZMOD borre la lista. Solo hace las pasadas necesarias y entra justo detrás de las piezas. |
+| **Sabe dónde están las piezas** | El G-code final guarda la altura, el material y la zona que ocupan las piezas (`EXCLUDE_OBJECT`) antes de que ZMOD borre la lista. Solo hace las pasadas necesarias. |
 | **Empuje lento para PETG/PCTG** | 5 mm/s en lugar de 15 mm/s: el motor tiene más fuerza y es más difícil que pierda pasos. |
 | **Detección de piezas pegadas** | Empuja en tramos de 5 mm y lee la **báscula de la cama** (`weightValue`). Si sube más de +300 y sigue alta 4 s después, lo trata como atasco. Levanta la espátula y espera 5 min antes de reintentar, hasta 3 veces. Si la pieza no se suelta, deja la espátula y pausa la cola. Un pico breve al despegar no cuenta como atasco. |
 | **Home tras cada pasada** | `G28.1 X/Y`, que recupera los pasos perdidos al empujar. |
@@ -179,6 +179,15 @@ Cómo funciona la cola de Moonraker:
 
 **Perfiles listos** (`orca/`): uno por boquilla (0.25, 0.4, 0.6 y 0.8), basados en los perfiles oficiales *Flashforge AD5X* de Orca, con el G-code de inicio y final de ZMOD, `_CAPA` y la zona excluida ya puestos. Impórtalos con **Archivo → Importar → Importar configuraciones** y elige la impresora *AD5X 0.4 ZMOD barrido* (o la de tu boquilla). Si prefieres ajustar tu propio perfil a mano, esto es lo que cambian:
 
+
+**G-code inicial de la impresora** (opcional): cambia `START_PRINT` por `INICIO_IMPRESION`, con los mismos parámetros:
+
+```
+INICIO_IMPRESION EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
+```
+
+Calienta primero la cama con la boquilla a `temp_espera` (150 °C), para que no esté mucho rato caliente goteando, y después llama a `START_PRINT` de ZMOD con todo lo demás (`Z_OFFSET`, etc.).
 
 **G-code final de la impresora:**
 
