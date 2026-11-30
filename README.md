@@ -29,6 +29,7 @@ Las piezas demasiado altas, las de materiales que se pegan demasiado o las que n
 | **Detección de piezas pegadas** | Empuja en tramos de 5 mm y lee la **báscula de la cama** (`weightValue`). Si sube más de +300 y sigue alta 4 s después, lo trata como atasco. Levanta la espátula y espera 5 min antes de reintentar, hasta 3 veces. Si la pieza no se suelta, deja la espátula y pausa la cola. Un pico breve al despegar no cuenta como atasco. |
 | **Home tras cada pasada** | `G28.1 X/Y`, que recupera los pasos perdidos al empujar. |
 | **Respeta la palanca de la papelera** | Por detrás de Y 220 solo se mueve en línea recta en Y, nunca en X. |
+| **Enciende la luz** | Al empezar a barrer enciende la luz de la impresora y al terminar la deja como estaba (`luz_on`, `luz_off`). |
 | **Entra y sale por el mismo camino** | Se coloca en X en Y 220, va recto hasta el fondo (Y 225) y solo entonces sube la cama, así la espátula baja detrás de todo, también de soportes y restos. Si se atasca, retrocede primero hasta el fondo y después baja la cama. |
 | **Soporte abatible** | El soporte solo se pone recto para coger o dejar la espátula. El resto del tiempo está plegado hacia fuera, así que se aprovecha toda la anchura de la cama. |
 | **Cama más fría al terminar** | Con los `M73` de Orca, cuando pasa del 50 % y faltan ≤ 10 min, baja la cama un 25 %. Así se enfría antes y la pieza se suelta mejor. |
