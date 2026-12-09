@@ -32,7 +32,7 @@ Las piezas demasiado altas, las de materiales que se pegan demasiado o las que n
 | **Enciende la luz** | Al empezar a barrer enciende la luz de la impresora y al terminar la deja como estaba (`luz_on`, `luz_off`). |
 | **Entra y sale por el mismo camino** | Se coloca en X en Y 220, va recto hasta el fondo (Y 225) y solo entonces sube la cama, así la espátula baja detrás de todo, también de soportes y restos. Si se atasca, retrocede primero hasta el fondo y después baja la cama. |
 | **Soporte abatible** | El soporte solo se pone recto para coger o dejar la espátula. El resto del tiempo está plegado hacia fuera, así que se aprovecha toda la anchura de la cama. |
-| **Cama más fría al terminar** | Con los `M73` de Orca, cuando pasa del 50 % y faltan ≤ 10 min, baja la cama un 25 %. Así se enfría antes y la pieza se suelta mejor. |
+| **Cama más fría al terminar** (desactivado) | Con los `M73` de Orca, cuando pasa del 50 % y faltan ≤ 10 min, puede bajar la cama un % (`bajada`). Viene desactivado: en piezas pequeñas levanta las esquinas (warping) y las grandes de poca base pueden soltarse antes de terminar. |
 | **Compatible con ZMOD** | Desvía los recorridos de ZMOD por el borde delantero a Y 4, para que no enganchen la espátula aparcada. |
 
 ---
@@ -284,7 +284,7 @@ Materiales: `a_mano` (`TPU`) lista los que no se barren y `lentos` (`PETG,PCTG,P
 
 Otros: `servo` (vacío = soporte fijo), `sensor` (sensor Hall), `espera_servo`, `espera_bascula`, `recorrido`, `retirada`, `z_min`, `vel_lenta`, `acel`. La lista completa sale con `AJUSTE_BARRIDO`.
 
-Bajada de la cama al final (`M73`): `bajada` 25 %, `minutos` 10, `porcentaje` 50. Con `bajada` en 0 queda desactivado.
+Bajada de la cama al final (`M73`): `bajada` 0 % (desactivado), `minutos` 10, `porcentaje` 50. Si la activas, por ejemplo con `AJUSTE_BARRIDO NOMBRE=bajada VALOR=25`, vigila el warping.
 
 ---
 
