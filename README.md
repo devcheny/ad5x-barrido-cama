@@ -26,7 +26,7 @@ Las piezas demasiado altas, las de materiales que se pegan demasiado o las que n
 | **Solo barre cuando es seguro** | Piezas de hasta 80 mm de alto a ras de cama (`ALTURA_MAX`, lo que cabe bajo el puente delantero). De 80 a 150 mm (`ALTURA_TOPE`) hace una primera ronda con la cama más baja, para que la pieza pase bajo el puente, y otra a ras de cama para la línea de purga. Siempre dentro del alcance de la espátula. |
 | **Sabe dónde están las piezas** | El G-code final guarda la altura, el material y la zona que ocupan las piezas (`EXCLUDE_OBJECT`) antes de que ZMOD borre la lista. Solo hace las pasadas necesarias. |
 | **Empuje lento para PETG/PCTG** | 5 mm/s en lugar de 15 mm/s: el motor tiene más fuerza y es más difícil que pierda pasos. |
-| **Detección de piezas pegadas** | Empuja en tramos de 5 mm y lee la **báscula de la cama** (`weightValue`). Si sube más de +300 y sigue alta 4 s después, lo trata como atasco. Levanta la espátula y espera 5 min antes de reintentar, hasta 3 veces. Si la pieza no se suelta, deja la espátula y pausa la cola. Un pico breve al despegar no cuenta como atasco. |
+| **Detección de piezas pegadas** | Empuja en tramos de 5 mm y lee la **báscula de la cama** (`weightValue`). Si sube más de +300 y sigue alta 4 s después, lo trata como atasco. Retrocede, baja la cama y lo vuelve a intentar más fría: el primer intento es con la cama a 40 °C, el segundo a 28 °C y el tercero a 25 °C (`temps`). Si en el último no se suelta, deja la espátula y pausa la cola. Un pico breve al despegar no cuenta como atasco. |
 | **Home tras cada pasada** | `G28.1 X/Y`, que recupera los pasos perdidos al empujar. |
 | **Respeta la palanca de la papelera** | Por detrás de Y 220 solo se mueve en línea recta en Y, nunca en X. |
 | **Enciende la luz** | Al empezar a barrer enciende la luz de la impresora y al terminar la deja como estaba (`luz_on`, `luz_off`). |
@@ -207,7 +207,7 @@ END_PRINT
 _CAPA N={layer_num} Z={layer_z}
 ```
 
-Con esto la impresora mide el filamento de la primera capa y calcula la superficie pegada a la cama. Si por pieza es menor que `area_temprano` (500 mm²), el primer intento se hace cuando la cama baja de `temp_temprano` (40 °C) en lugar de esperar a `temp_cama` (28 °C). Si alguna pieza no se despega, la deja, espera a `temp_cama` y repite con los reintentos normales. Sin esta línea todo funciona igual, pero siempre espera a `temp_cama`.
+Con esto la impresora mide el filamento de la primera capa y muestra en la consola la superficie pegada a la cama (informativo). Sin esta línea todo funciona igual.
 
 **Proceso → Otros:** activa **Etiquetar / Excluir objetos**, para que el G-code incluya `EXCLUDE_OBJECT_DEFINE`.
 
@@ -254,20 +254,19 @@ Los valores por defecto están en la macro `_BARRIDO_AJUSTES`, al principio de `
    ```
    EXCLUDE_OBJECT_DEFINE NAME=prueba CENTER=110,110 POLYGON=[[100,100],[120,100],[120,120],[100,120]]
    GUARDAR_ALTURA H=20 MAT=PLA
-   BARRER_CAMA TEMP_CAMA=35
+   BARRER_CAMA TEMPS=35
    ```
    Para barrer toda la cama: `EXCLUDE_OBJECT_DEFINE RESET=1`, luego `GUARDAR_ALTURA H=20 MAT=PLA` y `BARRER_CAMA`.
 
 ### Ajustes principales
 
-En `AJUSTE_BARRIDO` van en minúsculas (`NOMBRE=temp_cama`). También se pueden pasar en mayúsculas a `BARRER_CAMA` para una sola vez, por ejemplo `BARRER_CAMA TEMP_CAMA=32`.
+En `AJUSTE_BARRIDO` van en minúsculas (`NOMBRE=temps`). También se pueden pasar en mayúsculas a `BARRER_CAMA` para una sola vez, por ejemplo `BARRER_CAMA TEMPS=45,30`.
 
 | Parámetro | Por defecto | Qué hace |
 |---|---|---|
 | `ALTURA_MAX` | 80 | mm que caben bajo el puente delantero barriendo a ras de cama. |
 | `ALTURA_TOPE` | 150 | mm. Las piezas más altas se retiran a mano. Entre `ALTURA_MAX` y este valor, la primera ronda empuja `altura − ALTURA_MAX` mm por encima de la cama. |
-| `TEMP_CAMA` | 28 | °C. Barre cuando la cama baja de esta temperatura. En verano, súbelo. |
-| `TEMP_TEMPRANO` / `AREA_TEMPRANO` | 40 / 500 | Piezas de menos de 500 mm² pegados (por pieza): primer intento a 40 °C. Con `temp_temprano` en 0 queda desactivado. Necesita `_CAPA` en Orca. |
+| `TEMPS` | 40,28,25 | °C de la cama en cada intento, separados por comas. Si la pieza no se despega, espera a la siguiente temperatura; tras la última, pausa la cola. La cama no baja de la temperatura de la habitación: en verano sube la última (p. ej. `40,30,28`). |
 | `FILO` / `Z_BARRIDO` | 13 / 0,5 | Altura de barrido. |
 | `ESP_DX` / `ESP_DY` | 5 / 37,5 | Posición de la cara de empuje respecto a la boquilla. |
 | `Y_MAX` / `Y_LATERAL` | 225 / 220 | Límites del fondo: hasta dónde entra en línea recta y hasta dónde se puede mover en X. |
@@ -275,7 +274,6 @@ En `AJUSTE_BARRIDO` van en minúsculas (`NOMBRE=temp_cama`). También se pueden 
 | `ANCHO` / `SOLAPE` | 65 / 8 | Ancho de la espátula y solape entre pasadas. |
 | `VEL` | 900 (300 PETG) | mm/min al empujar. |
 | `UMBRAL` | 300 | Subida de la báscula que se considera atasco. Con 0 solo registra. |
-| `INTENTOS` / `ESPERA` | 3 / 300 | Reintentos y segundos de espera entre ellos. |
 | `REHOME` / `REHOME_X` | 1 / 1 | Home de Y y de X después de las pasadas con esfuerzo y siempre antes de dejar la espátula. |
 | `REHOME_MIN` | 150 | Subida de la báscula a partir de la cual una pasada se considera con esfuerzo y hace home. Por debajo es ruido (unos ±60). |
 | `TRAMO_Z` | 3 | mm por tramo al subir la cama hasta la espátula. Entre tramos lee la báscula: si sube más de `UMBRAL`, aparta la cama, deja la espátula y pausa la cola. |
