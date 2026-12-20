@@ -188,7 +188,7 @@ INICIO_IMPRESION EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_
 SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
-Calienta primero la cama con la boquilla a `temp_espera` (150 °C), para que no esté mucho rato caliente goteando, y después llama a `START_PRINT` de ZMOD con todo lo demás (`Z_OFFSET`, etc.).
+Calienta primero la cama con la boquilla a `temp_espera` (150 °C; con 0 la deja apagada hasta que la cama llega), para que no esté mucho rato caliente goteando, y después llama a `START_PRINT` de ZMOD con todo lo demás (`Z_OFFSET`, etc.).
 
 **G-code final de la impresora:**
 
