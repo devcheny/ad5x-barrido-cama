@@ -181,14 +181,17 @@ Cómo funciona la cola de Moonraker:
 **Perfiles listos** (`orca/`): uno por boquilla (0.25, 0.4, 0.6 y 0.8), basados en los perfiles oficiales *Flashforge AD5X* de Orca, con el G-code de inicio y final de ZMOD, `_CAPA` y la zona excluida ya puestos. Impórtalos con **Archivo → Importar → Importar configuraciones** y elige la impresora *AD5X 0.4 ZMOD barrido* (o la de tu boquilla). Si prefieres ajustar tu propio perfil a mano, esto es lo que cambian:
 
 
-**G-code inicial de la impresora** (opcional): cambia `START_PRINT` por `INICIO_IMPRESION`, con los mismos parámetros:
+**G-code inicial de la impresora** (opcional, cama antes que boquilla): pon estas líneas antes de `START_PRINT`, que tiene que seguir apareciendo tal cual en el archivo (sin pantalla nativa, ZMOD comprueba que esté):
 
 ```
-INICIO_IMPRESION EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+M140 S[bed_temperature_initial_layer_single]
+M104 S0
+M190 S[bed_temperature_initial_layer_single]
+START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
 SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
-Calienta primero la cama con la boquilla a `temp_espera` (150 °C; con 0 la deja apagada hasta que la cama llega), para que no esté mucho rato caliente goteando, y después llama a `START_PRINT` de ZMOD con todo lo demás (`Z_OFFSET`, etc.).
+La boquilla queda apagada hasta que la cama llega a su temperatura, y `START_PRINT` la calienta después. Si ZMOD tiene que cargar el primer color antes de empezar, esa carga sí calienta la boquilla, porque ocurre antes del G-code del archivo.
 
 **G-code final de la impresora:**
 
