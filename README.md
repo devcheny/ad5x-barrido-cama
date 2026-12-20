@@ -186,10 +186,11 @@ Cómo funciona la cola de Moonraker:
 ```
 CAMA_EN_PAPELERA BED=[bed_temperature_initial_layer_single]
 START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+PAPELERA_Y
 SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
 ```
 
-`CAMA_EN_PAPELERA` apaga la boquilla, la lleva sobre la papelera (lo que gotee cae dentro) y espera a que la cama llegue a su temperatura; después `START_PRINT` calienta la boquilla. Si ZMOD tiene que cargar el primer color antes de empezar, esa carga sí calienta la boquilla, porque ocurre antes del G-code del archivo.
+`CAMA_EN_PAPELERA` apaga la boquilla, la lleva sobre la papelera (lo que gotee cae dentro) y espera a que la cama llegue a su temperatura; después `START_PRINT` calienta la boquilla. `PAPELERA_Y` vuelve a poner la Y de la papelera del ajuste `papelera_y` (START_PRINT de ZMOD la cambia); con `papelera_y` a 0 no hace nada. Si ZMOD tiene que cargar el primer color antes de empezar, esa carga sí calienta la boquilla, porque ocurre antes del G-code del archivo.
 
 **G-code final de la impresora:**
 
