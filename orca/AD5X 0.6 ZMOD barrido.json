@@ -14,5 +14,6 @@
         "220x220",
         "0x220"
     ],
-    "printer_notes": "Perfil para ZMOD + barrido automático de la cama (https://github.com/devcheny/ad5x-barrido-cama/). Autor: cheny3d (https://www.instagram.com/cheny3d/)."
+    "printer_notes": "Perfil para ZMOD + barrido automático de la cama (https://github.com/devcheny/ad5x-barrido-cama/). Autor: cheny3d (https://www.instagram.com/cheny3d/).",
+    "time_lapse_gcode": "TIMELAPSE_TAKE_FRAME"
 }
